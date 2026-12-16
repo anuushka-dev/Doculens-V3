@@ -1,21 +1,28 @@
 # DocuLens
 
-Live: https://doculens-v3.onrender.com (Suspended currently. As you know need money to keep it running)
+Ask a question about a PDF and inspect the passage behind the answer. DocuLens combines keyword search with semantic retrieval, checks proposed quotations against the original text and links each citation to its page. It supports a local Ollama model or a configured API provider.
 
-**Evidence-First PDF Question Answering with Hybrid RAG, Deterministic Citation Verification, and Multi-Provider AI Models**
+[Run locally](#prerequisites) · [Retrieval implementation](app/services/hybrid_retrieval.py) · [Citation tests](tests/phase3/test_evidence_validator.py)
 
-DocuLens is a fast, browser-based document intelligence application built with **Python 3.12, FastAPI, FAISS, Sentence Transformers, BM25, PyMuPDF, and Modular ES6 JavaScript**. Upload any text-selectable PDF, connect **official, third-party, or custom AI provider API keys** (or optional local Ollama), ask questions in plain English or Hinglish, and get grounded answers linked directly to exact verified quotes and PDF page numbers.
+## How source checks work
 
----
+Suppose a passage on page 7 says “The technical guide describes the system.” A quote of “technical guide” can be traced to that page. A quote of “technical manual” fails the check even though the two phrases sound similar. This example follows the [test fixture](tests/phase3/test_evidence_validator.py). A verified quote tells you where the words came from. You can then judge whether the passage supports the answer.
 
-## What This Project Does
+The hosted demo is currently offline. With Python 3.12 and `uv` installed, run these commands from the project root.
 
-Traditional LLM PDF chats often hallucinate page numbers or blend outside knowledge into document answers. DocuLens prevents that with a strict multi-stage pipeline:
+```sh
+python run_doculens.py setup
+python run_doculens.py local
+```
+
+Open the local app, configure a model and upload a text-based PDF. Use a document you are comfortable sharing with the selected model provider.
+
+## Processing a question
 
 1. **Isolated PDF Ingestion:** Extracts text page-by-page using PyMuPDF inside an isolated subprocess (up to **20 MiB**, **350 pages**, and **4,000,000 characters**).
 2. **Hybrid Retrieval:** Combines **FAISS dense vector search** (`all-MiniLM-L6-v2`) with **BM25 lexical search** via Reciprocal Rank Fusion, plus a **single-pass fast path** for short documents (`<= 5` pages or `<= 8` chunks) and `Low` effort mode.
 3. **Structured AI Generation:** Queries your selected AI model with a strict Pydantic JSON schema.
-4. **Deterministic Citation Verification:** Checks every returned quote against exact character spans (`start_char:end_char`) in the source PDF pages. If the evidence is insufficient, DocuLens explicitly abstains rather than guessing.
+4. **Deterministic Citation Verification:** Checks every returned quote against exact character spans (`start_char:end_char`) in the source PDF pages. DocuLens can decline to answer if the document contains insufficient evidence.
 
 ---
 
