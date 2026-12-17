@@ -4,6 +4,22 @@ Ask a question about a PDF and inspect the passage behind the answer. DocuLens c
 
 [Run locally](#prerequisites) · [Retrieval implementation](app/services/hybrid_retrieval.py) · [Citation tests](tests/phase3/test_evidence_validator.py)
 
+## Run in GitHub Codespaces
+
+[Open DocuLens V3 in Codespaces](https://codespaces.new/anuushka-dev/Doculens-V3). Choose `main`, click **Create codespace**, then open **Terminal → New Terminal** and run this from the repository root.
+
+```sh
+bash .devcontainer/run.sh
+```
+
+When the server is ready, open **Ports → 8010 → Open in Browser**. Try a text-based PDF or run the sample extraction below in a second terminal. The launcher uses lexical retrieval. Extraction works without an AI provider. To generate answers, configure **Models & Keys** or run Ollama in this codespace. Only use documents you can share with the chosen provider.
+
+```sh
+curl -fsS -F file=@sample_docs/nist_sp_800_63_4.pdf http://127.0.0.1:8010/documents/extract
+```
+
+Press **Ctrl+C** to stop the server. Save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage.
+
 ## How source checks work
 
 Suppose a passage on page 7 says “The technical guide describes the system.” A quote of “technical guide” can be traced to that page. A quote of “technical manual” fails the check even though the two phrases sound similar. This example follows the [test fixture](tests/phase3/test_evidence_validator.py). A verified quote tells you where the words came from. You can then judge whether the passage supports the answer.
