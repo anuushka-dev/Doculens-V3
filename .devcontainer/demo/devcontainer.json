@@ -1,0 +1,29 @@
+{
+  "name": "Automatic demo",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
+    }
+  },
+  "forwardPorts": [
+    8010
+  ],
+  "portsAttributes": {
+    "8010": {
+      "label": "DocuLens V3",
+      "onAutoForward": "notify"
+    }
+  },
+  "build": {
+    "dockerfile": "../Dockerfile"
+  },
+  "postStartCommand": "bash .devcontainer/demo/start.sh",
+  "waitFor": "postStartCommand",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    }
+  }
+}

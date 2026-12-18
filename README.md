@@ -6,7 +6,9 @@ Ask a question about a PDF and inspect the passage behind the answer. DocuLens c
 
 ## Run in GitHub Codespaces
 
-[Open DocuLens V3 in Codespaces](https://codespaces.new/anuushka-dev/Doculens-V3). Choose `main`, click **Create codespace**, then open **Terminal → New Terminal** and run this from the repository root.
+[Open DocuLens V3 in Codespaces](https://codespaces.new/anuushka-dev/Doculens-V3). Choose `main` and select **Automatic demo** under **Dev container configuration**. Click **Create codespace**. Setup starts the project and checks that it responds. Open `.devcontainer/demo/startup.log` to see progress and look for `Ready`. Keep ports private.
+
+For manual startup, use the default configuration and run this in **Terminal → New Terminal** from the repository root.
 
 ```sh
 bash .devcontainer/run.sh
@@ -18,7 +20,7 @@ When the server is ready, open **Ports → 8010 → Open in Browser**. Try a tex
 curl -fsS -F file=@sample_docs/nist_sp_800_63_4.pdf http://127.0.0.1:8010/documents/extract
 ```
 
-Press **Ctrl+C** to stop the server. Save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage.
+For manual runs, press **Ctrl+C** to stop the server. For either mode, save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage. The automatic demo starts again when you resume the codespace.
 
 ## How source checks work
 
